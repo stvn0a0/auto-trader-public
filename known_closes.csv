@@ -1,0 +1,5 @@
+# Closing prices known to be right, as traded that day, for symbols whose older prices are on the wrong scale at the
+# source (Yahoo). When a downloaded close differs from the one here, `data update` divides all of the symbol's prices
+# up to that day by the difference; see undo_rescaling in data/quality.py. Take the last day before the change.
+symbol,date,close,note
+IP,2026-12-04,32.73,Yahoo lists the spin-off of 2026-12-07 as a 1.118-for-1 split but left the older prices as they were

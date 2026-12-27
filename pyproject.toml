@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autotrader"
+version = "0.1.0"
+description = "Weekly S&P 500 stock ranker: a test bench with fixed rules and a guarded paper-trading loop"
+requires-python = ">=3.12"
+dependencies = [
+  "pandas>=3.0",
+  "numpy>=2.2",
+  "pyarrow>=20",
+  "duckdb>=1.2",
+  "scipy>=1.14",
+  "scikit-learn>=1.6",
+  "lightgbm>=4.5",
+  "yfinance>=1.8",
+  "alpaca-py>=0.40",
+  "keyring>=25",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+news = ["anthropic>=2.0"]
+
+[project.scripts]
+autotrader = "autotrader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error::FutureWarning"]

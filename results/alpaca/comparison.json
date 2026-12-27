@@ -1,0 +1,384 @@
+{
+  "study": "provisional Alpaca SIP pre-holdout comparison; not a reproduction of the Yahoo backtest",
+  "status": "review_required_unmodeled_ranking_or_price_gaps",
+  "unmodeled_review_rows_including_aliases": 1,
+  "start": "2017-01-06",
+  "end": "2024-12-31",
+  "first_trade_session": "2017-01-09",
+  "execution": "split-only opening prints; closing TRI for ranking only",
+  "dividend_convention": "prior holders only; reinvest at ex-date close or credit at close after exit; no same-open spending; not payable-date settlement",
+  "weekly_decisions": 417,
+  "rung": "2",
+  "one_way_cost_bps": 5,
+  "starting_cash": 5000,
+  "SPY": {
+    "net_return": 1.949317631510867,
+    "annualized_net_return": 0.14508046723770285,
+    "max_drawdown": -0.3377737502311542,
+    "assumption": "dividends reinvested, buy at common first trade open, one entry fee, no end liquidation"
+  },
+  "portfolios_by_maximum_slots": {
+    "25": {
+      "net_return": 1.4741947315477355,
+      "annualized_net_return": 0.12016094467492233,
+      "max_drawdown": -0.4135301624725638,
+      "mean_monthly_sell_turnover": 0.13955075746119536,
+      "costs_paid": 97.21719566333704,
+      "net_return_minus_spy": -0.4751228999631314,
+      "mean_targets_per_decision": 25.0,
+      "decisions_at_target_capacity": 417,
+      "mean_daily_holdings": 24.92878486055777,
+      "max_daily_holdings": 25,
+      "mean_daily_cash_fraction": 0.006723178659075873,
+      "skipped_trades": 0,
+      "unmodeled_actions_while_held": [],
+      "dividend_reinvested": 738.4979138761043,
+      "dividend_to_cash_after_exit": 1.5322899685961233,
+      "delisting_events": [
+        {
+          "date": "2017-03-13 00:00:00",
+          "symbol": "LLTC",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 210.66328706542987
+        },
+        {
+          "date": "2018-12-21 00:00:00",
+          "symbol": "ESRX",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 215.1272015846004
+        },
+        {
+          "date": "2019-01-02 00:00:00",
+          "symbol": "SCG",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 205.71087748752063
+        },
+        {
+          "date": "2019-03-19 00:00:00",
+          "symbol": "FOX/OLD",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 234.54284202867026
+        },
+        {
+          "date": "2019-03-19 00:00:00",
+          "symbol": "FOXA/OLD",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 234.4801537444767
+        },
+        {
+          "date": "2019-09-18 00:00:00",
+          "symbol": "TSS",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 252.3347439504887
+        },
+        {
+          "date": "2021-08-03 00:00:00",
+          "symbol": "LB",
+          "reason": "ticker_change",
+          "loss": 0.0,
+          "value": 415.6483916515306
+        },
+        {
+          "date": "2022-10-12 00:00:00",
+          "symbol": "NLSN",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 306.155599562158
+        },
+        {
+          "date": "2022-12-22 00:00:00",
+          "symbol": "ABMD",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 307.97380413084477
+        }
+      ]
+    },
+    "50": {
+      "net_return": 1.3448054125170694,
+      "annualized_net_return": 0.11264992520177897,
+      "max_drawdown": -0.3819803798178113,
+      "mean_monthly_sell_turnover": 0.14612917266513234,
+      "costs_paid": 105.75082648541027,
+      "net_return_minus_spy": -0.6045122189937975,
+      "mean_targets_per_decision": 50.0,
+      "decisions_at_target_capacity": 417,
+      "mean_daily_holdings": 49.308764940239044,
+      "max_daily_holdings": 50,
+      "mean_daily_cash_fraction": 0.0016790065842023699,
+      "skipped_trades": 2,
+      "unmodeled_actions_while_held": [],
+      "dividend_reinvested": 793.6972928065605,
+      "dividend_to_cash_after_exit": 2.366278006703322,
+      "delisting_events": [
+        {
+          "date": "2017-03-13 00:00:00",
+          "symbol": "HAR",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 100.91650050065026
+        },
+        {
+          "date": "2017-03-13 00:00:00",
+          "symbol": "LLTC",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 105.33164353271493
+        },
+        {
+          "date": "2017-07-25 00:00:00",
+          "symbol": "RAI",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 101.76134177865042
+        },
+        {
+          "date": "2018-04-04 00:00:00",
+          "symbol": "CSRA",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 90.7139676239301
+        },
+        {
+          "date": "2018-09-12 00:00:00",
+          "symbol": "XL",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 130.22927434398002
+        },
+        {
+          "date": "2018-10-01 00:00:00",
+          "symbol": "ANDV",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 100.43934865988994
+        },
+        {
+          "date": "2018-12-21 00:00:00",
+          "symbol": "ESRX",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 118.7708392994652
+        },
+        {
+          "date": "2019-01-02 00:00:00",
+          "symbol": "SCG",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 104.09504252331566
+        },
+        {
+          "date": "2019-03-19 00:00:00",
+          "symbol": "FOX/OLD",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 131.33028489491605
+        },
+        {
+          "date": "2019-03-19 00:00:00",
+          "symbol": "FOXA/OLD",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 131.02860985182943
+        },
+        {
+          "date": "2019-09-18 00:00:00",
+          "symbol": "TSS",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 117.06118252546062
+        },
+        {
+          "date": "2020-05-11 00:00:00",
+          "symbol": "AGN",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 89.33717157457865
+        },
+        {
+          "date": "2021-08-03 00:00:00",
+          "symbol": "LB",
+          "reason": "ticker_change",
+          "loss": 0.0,
+          "value": 288.2901509381555
+        },
+        {
+          "date": "2022-06-08 00:00:00",
+          "symbol": "CERN",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 158.15795195323915
+        },
+        {
+          "date": "2022-10-12 00:00:00",
+          "symbol": "NLSN",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 155.80459941165205
+        },
+        {
+          "date": "2022-12-22 00:00:00",
+          "symbol": "ABMD",
+          "reason": "cash_takeover",
+          "loss": 0.0,
+          "value": 156.06259332368225
+        },
+        {
+          "date": "2024-07-08 00:00:00",
+          "symbol": "WRK",
+          "reason": "stock_takeover",
+          "loss": 0.0,
+          "value": 166.56661226870938
+        }
+      ]
+    }
+  },
+  "quality": {
+    "coverage_by_year": {
+      "2016": 0.9790866913167378,
+      "2017": 0.9865221259142045,
+      "2018": 0.9965417004750239,
+      "2019": 0.9998350120205528,
+      "2020": 0.9998434883320552,
+      "2021": 0.9998742938851832,
+      "2022": 0.9998339343328905,
+      "2023": 0.9998648283319816,
+      "2024": 0.9998580128103998
+    },
+    "missing_member_days_by_symbol": {
+      "ABMD": 1,
+      "ADT": 1,
+      "AET": 1,
+      "AGN": 2,
+      "ALXN": 1,
+      "AMCR": 2,
+      "ANDV": 398,
+      "APC": 1,
+      "APTV": 474,
+      "ARG": 1,
+      "ARNC": 210,
+      "ATVI": 4,
+      "BCR": 503,
+      "BHGE": 378,
+      "BIIB": 2,
+      "BRCM": 1,
+      "BXLT": 1,
+      "CA": 718,
+      "CAM": 1,
+      "CBS": 1,
+      "CCEP": 103,
+      "CDAY": 1,
+      "CELG": 1,
+      "CERN": 1,
+      "COG": 1,
+      "COL": 1,
+      "CPGX": 1,
+      "CSRA": 1,
+      "CTLT": 9,
+      "CTXS": 2,
+      "CVC": 1,
+      "CXO": 3,
+      "DISCA": 1,
+      "DISCK": 1,
+      "DOW/OLD": 1,
+      "DRE": 1,
+      "DWDP": 1,
+      "EMC": 1,
+      "ESRX": 1,
+      "ETFC": 4,
+      "EVHC": 1,
+      "FBHS": 3,
+      "FISV": 1,
+      "FLIR": 1,
+      "FRC": 4,
+      "FTI": 261,
+      "GAS": 1,
+      "GGP": 1,
+      "GMCR": 1,
+      "HAR": 1,
+      "HOT": 1,
+      "INFO": 3,
+      "KSU": 1,
+      "LB": 1,
+      "LLL": 1,
+      "LLTC": 1,
+      "LVLT": 449,
+      "MJN": 1,
+      "MON": 612,
+      "MRO": 3,
+      "MXIM": 3,
+      "MYL": 1,
+      "NBL": 6,
+      "NFX": 2,
+      "NLSN": 1,
+      "PBCT": 1,
+      "PCL": 1,
+      "PCP": 1,
+      "POM": 1,
+      "PX": 1,
+      "PXD": 4,
+      "RAI": 1,
+      "RHT": 5,
+      "RTN": 2,
+      "SBNY": 3,
+      "SCG": 1,
+      "SE": 1,
+      "SIVB": 4,
+      "SNDK": 1,
+      "SNI": 1,
+      "SPLS": 1,
+      "STI": 1,
+      "STJ": 1,
+      "TE": 1,
+      "TIF": 1,
+      "TSS": 4,
+      "TWC": 1,
+      "TWTR": 3,
+      "TWX": 1,
+      "UAA": 66,
+      "UTX": 1,
+      "VAR": 4,
+      "VIAB": 1,
+      "VIAC": 1,
+      "WCG": 3,
+      "WFM": 1,
+      "WRK": 1,
+      "WYND": 607,
+      "XL": 1,
+      "XLNX": 2
+    },
+    "zero_volume_bars_excluded_by_symbol": {},
+    "market_sessions": 2264,
+    "spy_distribution_quarters": 36,
+    "unmodelled_action_date_counts": {
+      "process_date_only:name_changes": 80
+    },
+    "spmo_traded_sessions": 1925,
+    "spy_issuer_check": {
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+      "cash_sha256": "c8529c1e54ae3e7544f8414ea63f5e66fd43bc23c6e135b6c8b300aac51d7703",
+      "verified_ex_dates_and_amounts": 36
+    }
+  },
+  "snapshot_sha256": {
+    "bars": "656c9485d06a4615dc4966ca9ee59c0e7845ec64eb37c6dd041f0fdf0f77b445",
+    "actions": "ea71ed029736dc53dae977ec32f5be4bffa0e47965383c54ec0427516ddd5132",
+    "membership": "944288838d524561c82a67bfb8066d31f5e62084537a116076ef3646c426cd94",
+    "calendar": "efa06f7539f2181d4aca84b25ca884c9f79df4581c267104e5d92f2462cb21cd",
+    "review_actions": "bbdcf24f9bcc698e18c632a2fa51ee6dedc08161698f22dce6b2bc16ce10d5ba"
+  },
+  "research_declarations_hash": "5bf13e0f5f638f76",
+  "holdout_accessed": false,
+  "cautions": [
+    "Missing prices and unresolved corporate actions can bias comparisons.",
+    "A recorded unmodeled event or stop requires review before interpreting relative results.",
+    "Alpaca daily bars can differ from prior Yahoo bars; this is a new evaluation window.",
+    "No implication about future performance."
+  ]
+}

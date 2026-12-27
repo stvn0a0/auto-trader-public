@@ -1,0 +1,10 @@
+# Changes to the S&P 500 that the member list's source (data/membership.py) does not have yet, entered by hand.
+# `data update` applies them every time. Take each one from the S&P Dow Jones Indices announcement:
+#   date: the day the change takes effect; action: add (joins the index) or remove (leaves it).
+# Rows can stay for good: once the source has a change, its row does nothing.
+# A member that stopped trading can be taken off here too, if `data update` refuses to save because its price is gone.
+date,symbol,action,note
+2026-12-21,LNG,add,Cheniere Energy; quarterly change announced by S&P on 2026-12-04
+2026-12-21,ROIV,add,Roivant Sciences; same announcement
+2026-12-21,ARE,remove,Alexandria Real Estate Equities; same announcement
+2026-12-21,MOS,remove,Mosaic; same announcement

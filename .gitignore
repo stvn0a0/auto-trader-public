@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+# anchored to the repo root: an unanchored "data/" also hid the code in src/autotrader/data/
+/data/
+/site/
+*.env
+.env*
+results/state/
+# generated scratch: rebuilt by the commands that make them
+results/cache/
+results/logs/
+results/live/
+results/data/
+results/rungs/*_scores.parquet

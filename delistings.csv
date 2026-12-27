@@ -1,0 +1,92 @@
+# Why each stock's prices stopped for good.
+# reason: cash_takeover | stock_takeover | ticker_change | bankruptcy | other. The first three end a holding
+# at its last price; anything else, and anything not listed, counts as a total loss.
+# Filled in on 2026-12-21 for the Alpaca download, which has the dead companies Yahoo deletes. last_date is
+# the last Alpaca bar in 2016-2024; `source` names the buyer or the event. X/OLD names are in ticker_owners.csv.
+symbol,last_date,reason,source
+AABA,2019-10-02,other,"Altaba, wound up and paid out (left the index in 2017)"
+ABMD,2022-12-21,cash_takeover,Johnson & Johnson
+AET,2018-11-28,stock_takeover,"CVS Health, cash and stock"
+AGN,2020-05-08,stock_takeover,"AbbVie, cash and stock"
+ALXN,2021-07-20,stock_takeover,"AstraZeneca, cash and stock"
+ANDV,2018-09-28,stock_takeover,"Marathon Petroleum, cash or stock"
+APC,2019-08-08,cash_takeover,"Occidental, mostly cash"
+ARNC,2023-08-17,cash_takeover,Apollo (Arconic Corp)
+ATVI,2023-10-12,cash_takeover,Microsoft
+BBBY,2023-05-02,bankruptcy,"Bed Bath & Beyond, chapter 11"
+CBS,2019-12-04,ticker_change,became VIAC after buying Viacom
+CDAY,2024-01-31,ticker_change,Ceridian became DAY
+CELG,2019-11-20,stock_takeover,"Bristol-Myers Squibb, cash and stock"
+CERN,2022-06-07,cash_takeover,Oracle
+CHK,2020-06-26,bankruptcy,"Chesapeake, chapter 11 (left the index in 2018)"
+COG,2021-10-01,ticker_change,Cabot became CTRA
+COL,2018-11-26,stock_takeover,"United Technologies, mostly cash"
+CSRA,2018-04-03,cash_takeover,General Dynamics
+CTLT,2024-12-17,cash_takeover,Novo Holdings
+CTXS,2022-09-29,cash_takeover,Vista and Evergreen Coast
+CXO,2021-01-15,stock_takeover,ConocoPhillips
+DD/OLD,2017-08-31,stock_takeover,DowDuPont
+DISCA,2022-04-08,ticker_change,"became WBD, one for one"
+DISCK,2022-04-08,ticker_change,"became WBD, one for one"
+DISH,2023-12-29,stock_takeover,EchoStar
+DNB,2019-02-07,cash_takeover,investor group led by CC Capital
+DOW/OLD,2017-08-31,stock_takeover,DowDuPont
+DRE,2022-09-30,stock_takeover,Prologis
+DWDP,2019-05-31,ticker_change,became DD
+ENDP,2022-08-25,bankruptcy,"Endo, chapter 11"
+ESRX,2018-12-20,stock_takeover,"Cigna, cash and stock"
+ETFC,2020-10-01,stock_takeover,Morgan Stanley
+EVHC,2018-10-10,cash_takeover,KKR
+FBHS,2022-12-14,ticker_change,became FBIN after the MasterBrand spin-off
+FISV,2023-06-06,ticker_change,Fiserv became FI
+FLIR,2021-05-13,stock_takeover,"Teledyne, cash and stock"
+FOX/OLD,2019-03-18,stock_takeover,Disney
+FOXA/OLD,2019-03-18,stock_takeover,Disney
+FRC,2023-04-28,bankruptcy,"First Republic, seized by regulators"
+FTR,2020-04-23,bankruptcy,"Frontier, chapter 11"
+GGP,2018-08-27,cash_takeover,"Brookfield, mostly cash"
+HAR,2017-03-10,cash_takeover,Samsung
+INFO,2022-02-25,stock_takeover,S&P Global
+KSU,2021-12-13,stock_takeover,"Canadian Pacific, cash and stock"
+LB,2021-08-02,ticker_change,L Brands became BBWI
+LLL,2019-06-28,stock_takeover,Harris
+LLTC,2017-03-10,stock_takeover,"Analog Devices, cash and stock"
+LVLT,2017-10-31,stock_takeover,"CenturyLink, cash and stock"
+MJN,2017-06-14,cash_takeover,Reckitt Benckiser
+MNK,2020-10-09,bankruptcy,"Mallinckrodt, chapter 11"
+MRO,2024-11-21,stock_takeover,ConocoPhillips
+MXIM,2021-08-25,stock_takeover,Analog Devices
+MYL,2020-11-16,stock_takeover,"Viatris, one for one"
+NBL,2020-10-02,stock_takeover,Chevron
+NFX,2019-02-13,stock_takeover,Encana
+NLSN,2022-10-11,cash_takeover,Evergreen Coast and Brookfield
+PBCT,2022-04-01,stock_takeover,M&T Bank
+PX,2018-10-30,stock_takeover,"Linde, one for one"
+PXD,2024-05-02,stock_takeover,Exxon Mobil
+RAI,2017-07-24,stock_takeover,"British American Tobacco, cash and stock"
+RHT,2019-07-08,cash_takeover,IBM
+RTN,2020-04-02,stock_takeover,"United Technologies, became RTX"
+SBNY,2023-03-10,bankruptcy,"Signature Bank, seized by regulators"
+SCG,2018-12-31,stock_takeover,Dominion
+SE,2017-02-24,stock_takeover,Enbridge (Spectra Energy)
+SIVB,2023-03-09,bankruptcy,"SVB Financial, bank seized by regulators"
+SNI,2018-03-06,stock_takeover,"Discovery, cash and stock"
+SPLS,2017-09-12,cash_takeover,Sycamore
+SRCL,2024-10-31,cash_takeover,Waste Management
+STI,2019-12-06,stock_takeover,"BB&T, became TFC"
+STJ,2017-01-04,stock_takeover,"Abbott, cash and stock"
+SWN,2024-09-30,stock_takeover,Chesapeake
+TIF,2021-01-06,cash_takeover,LVMH
+TSS,2019-09-17,stock_takeover,Global Payments
+TWTR,2022-10-27,cash_takeover,Elon Musk's X Holdings
+TWX,2018-06-14,stock_takeover,"AT&T, cash and stock"
+UTX,2020-04-02,ticker_change,became RTX; Carrier and Otis were spun off the same day
+VAR,2021-04-14,cash_takeover,Siemens Healthineers
+VIAB,2019-12-04,stock_takeover,CBS
+VIAC,2022-02-16,ticker_change,became PARA
+WCG,2020-01-23,stock_takeover,"Centene, cash and stock"
+WFM,2017-08-25,cash_takeover,Amazon
+WRK,2024-07-05,stock_takeover,"Smurfit Kappa, became SW"
+XEC,2021-09-30,stock_takeover,Cabot
+XL,2018-09-11,cash_takeover,AXA
+XLNX,2022-02-11,stock_takeover,AMD

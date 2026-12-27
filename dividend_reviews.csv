@@ -1,0 +1,21 @@
+# Cash per share where data/second_source.py can't settle it (added 2026-12-21): the second
+# source has no prices for the company any more, or is itself wrong that day.
+symbol,date,amount,note
+ETN,2020-05-13,0.73,Same as every 2020 quarter in both sources; the second source's 0.073 is a slipped decimal
+PXD,2022-02-25,3.78,Base 0.78 plus variable 3.00
+CTRA,2021-11-12,0.30,Base 0.125 plus variable 0.175
+CTRA,2022-03-04,0.56,Base 0.15 plus variable 0.41
+CTRA,2022-05-12,0.60,Base 0.15 plus variable 0.45
+CTRA,2022-08-12,0.65,Base 0.15 plus variable 0.50
+CTRA,2022-11-15,0.68,Base 0.15 plus variable 0.53
+CTRA,2023-03-15,0.57,Base 0.20 plus variable 0.37
+MAC,2020-04-21,0.50,The declared 0.50 was paid 20% in cash and 80% in shares (no longer an index member)
+SPY,2016-03-18,1.049604,Missing from the download. With the other 35 it reproduces the fingerprint of State Street's list in spy_reference.py
+SPY,2018-06-15,1.245568,As above
+SPY,2020-06-19,1.366242,The download has a seventh decimal (1.3662419)
+SPY,2024-12-20,1.965548,As above; missing from the download
+F,2016-01-27,0.40,Regular 0.15 plus special 0.25; the download has one of the two
+F,2017-01-18,0.20,Regular 0.15 plus special 0.05; the download has one of the two
+F,2018-01-29,0.28,Regular 0.15 plus special 0.13; the download has one of the two
+PGR,2020-01-07,2.35,Quarterly 0.10 plus annual 2.25; the download has one of the two
+DVN,2024-09-13,0.44,Fixed 0.22 plus variable 0.22; the download has one of the two

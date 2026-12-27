@@ -1,0 +1,108 @@
+{
+  "rung": "2",
+  "run_id": "20261213T210418-2-3",
+  "stamp": "20261213T210418",
+  "verdict": {
+    "outcome": "cannot_tell",
+    "provisional": true,
+    "reasons": [
+      "rule 1: cannot tell",
+      "rule 2: not met"
+    ]
+  },
+  "rules": {
+    "1": {
+      "rule": "1",
+      "outcome": "cannot_tell",
+      "numbers": {
+        "n": 107,
+        "mean": -0.008990877976761433,
+        "sd": 0.25754293446724263,
+        "se": 0.024897615224537956,
+        "t": -0.36111402219359684,
+        "ci_lo": -0.05779020381685583,
+        "ci_hi": 0.03980844786333296,
+        "smallest_detectable": 0.06971332262870626
+      },
+      "text": "Average ranking score -0.0090 over 107 non-overlapping periods, t = -0.36 (pass needs 2.5); 95% range -0.0578 to +0.0398 (fail if the top is below 0.02); the smallest average this much data could detect is 0.0697."
+    },
+    "2": {
+      "rule": "2",
+      "outcome": "not_met",
+      "numbers": {
+        "excess_vs_equal_holding": 0.002569702984702049,
+        "subperiod_excess": [
+          0.00842803052076957,
+          -0.12579088344244704,
+          0.12193764447228128
+        ],
+        "subperiods_won": 2,
+        "random_percentile": 0.783
+      },
+      "text": "+0.26% a year against holding every eligible stock equally; ahead in 2 of 3 equal sub-periods; beats 78% of random 25-stock portfolios (needs ahead overall, in 2 of 3 sub-periods, and in the top 20%)."
+    },
+    "3": {
+      "rule": "3",
+      "outcome": "met",
+      "numbers": {
+        "excess_at_double_cost": 0.0015020408592780754
+      },
+      "text": "At double costs: +0.15% a year against equal-holding (needs above zero)."
+    },
+    "4": {
+      "rule": "4",
+      "outcome": "met",
+      "numbers": {
+        "mean_monthly_turnover": 0.14105020507997976
+      },
+      "text": "Replaces 14% of the portfolio a month on average (limit 30%)."
+    },
+    "5": {
+      "rule": "5",
+      "outcome": "not_run",
+      "numbers": {},
+      "text": "The locked years (2025 and 2026) have not been opened."
+    }
+  },
+  "numbers": {
+    "window": [
+      "2016-01-04",
+      "2024-12-31"
+    ],
+    "strategy": {
+      "cagr": 0.13996905656249803,
+      "ann_vol": 0.22140316543390837,
+      "sharpe": 0.7042604966135622,
+      "max_drawdown": -0.41257849396171375,
+      "start": "2016-01-08",
+      "end": "2024-12-31"
+    },
+    "equal_holding": {
+      "cagr": 0.13739935357779598,
+      "ann_vol": 0.18933746049185995,
+      "sharpe": 0.7764373255514398,
+      "max_drawdown": -0.3963212434256371,
+      "start": "2016-01-08",
+      "end": "2024-12-31"
+    },
+    "excess_vs_equal_holding": 0.002569702984702049,
+    "excess_vs_benchmarks": {
+      "SPY": -0.012050041949529078,
+      "SPMO": -0.03191351543448695
+    },
+    "random_portfolios": {
+      "count": 1000,
+      "median_return": 0.12534872849886736,
+      "median_turnover": 0.17317305888740908
+    },
+    "alt_delisting_loss_cagr": 0.13996905656249803,
+    "mean_monthly_turnover": 0.14105020507997976,
+    "costs_paid": 133.84144269924136,
+    "skipped_trades": 0,
+    "delisting_events": 0,
+    "decisions": 469,
+    "trials_for_rung": 1,
+    "trials_total": 3,
+    "lock_openings": 0
+  }
+}

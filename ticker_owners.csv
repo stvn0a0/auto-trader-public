@@ -1,0 +1,11 @@
+# Tickers that passed from one S&P 500 company to another during 2016-2024. From `starts` on, the
+# ticker is the current company; before that it was `old_symbol`. `price_symbol` is set when the
+# earlier company still trades under another ticker, whose history it then uses.
+# Checked 2026-12-21 against the Alpaca bars: DOW has no prices between the two companies, DD jumps
+# from 83.93 to the DowDuPont price on the day, FOX and FOXA from the Fox stock Disney bought to the new Fox.
+symbol,starts,old_symbol,price_symbol,note
+DOW,2019-04-02,DOW/OLD,,Dow Chemical until it merged into DowDuPont (2017); then Dow Inc
+DD,2017-09-01,DD/OLD,,E.I. du Pont until it merged into DowDuPont (2017); then DowDuPont and DuPont de Nemours
+FOXA,2019-03-19,FOXA/OLD,,21st Century Fox class A until Disney bought it; then Fox Corporation
+FOX,2019-03-19,FOX/OLD,,21st Century Fox class B until Disney bought it; then Fox Corporation
+IR,2020-03-02,IR/OLD,TT,Ingersoll-Rand plc until it became Trane Technologies; then the former Gardner Denver

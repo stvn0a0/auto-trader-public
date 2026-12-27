@@ -1,0 +1,251 @@
+# Frozen declarations for the auto trader.
+#
+# The experiment log stores a hash of the research settings below with every rung run, so a later
+# change shows up as a new trial. Change them only on purpose.
+
+[data]
+start = "2015-01-02"            # first price date fetched: one warm-up year before the first decision
+first_decision = "2016-01-04"
+benchmarks = ["SPY", "SPMO"]
+market = "SPY"                  # the market series used for beta and the trading calendar
+
+[universe]
+index = "S&P 500"
+min_price = 5.0                  # raw (as-traded) close, dollars
+min_median_dollar_volume = 10_000_000
+dollar_volume_window = 60        # sessions; median of raw close x raw volume
+
+[portfolio]
+slots = 25
+enter_top_fraction = 0.10        # a new name must rank in the top tenth
+exit_outside_top_fraction = 0.3333333333333333   # a held name leaves when it drops out of the top third
+min_trade_dollars = 20
+new_holding_fraction = 0.04      # one twenty-fifth of equity
+
+[costs]
+one_way_bps = 5
+stress_multiplier = 2
+max_gap_from_prev_close = 0.15   # skip a trade when the price is more than 15% from yesterday's close
+
+[delisting]
+unknown_loss = 1.00              # prices stop for an unknown reason: total loss
+alt_unknown_loss = 0.55          # second run, the figure one study found for delisted stocks
+
+[lock]
+start = "2025-01-01"
+end = "2026-12-31"
+
+[splits]
+min_train_years = 3
+gap_sessions = 22
+
+[rules]
+horizon_sessions = 21
+pass_t = 2.5
+fail_ci_hi = 0.02
+subperiods = 3
+random_top_fraction = 0.20
+max_monthly_turnover = 0.30
+lock_max_shortfall_pp = 5.0
+ladder_t = 2.0
+power_z = 2.80                   # 1.96 + 0.84: smallest effect detectable at 80% power
+
+[random_portfolios]
+count = 1000
+persistence = 0.95               # weekly AR(1) persistence of the random scores
+seed = 20261213
+
+[earnings_filter]
+window_sessions = 5              # skip new buys when the next report is estimated within this many sessions
+max_return_cost_pp = 0.5         # adopted only if it costs at most half a point of return a year
+
+[live]
+paper_equity = 5000
+send_window_start = "09:45"      # New York time
+send_latest_minutes_before_close = 30
+fill_timeout_seconds = 600
+poll_seconds = 5
+cash_buffer = 0.01
+max_order_fraction = 0.08        # no single order above 8% of equity
+max_daily_fraction = 0.60        # no more than 60% of equity traded in a day
+max_orders_per_day = 60
+gap_halt_count = 3               # three or more price-check skips in one run stop the whole run
+reconcile_tolerance_dollars = 1.0
+pause_window_sessions = 63
+pause_percentile = 0.05
+paper_base_url = "https://paper-api.alpaca.markets"
+
+# ---------------------------------------------------------------- signals
+# direction: +1 means a higher value should be better, -1 means a lower value should be better.
+
+[[signals]]
+name = "mom_12_1"
+group = "trend"
+horizon = "months"
+direction = 1
+formula = "TRI[t-21] / TRI[t-252] - 1"
+why = "12-month momentum skipping the latest month: the best-documented price effect in stocks."
+
+[[signals]]
+name = "mom_6_1"
+group = "trend"
+horizon = "months"
+direction = 1
+formula = "TRI[t-21] / TRI[t-126] - 1"
+why = "Shorter momentum window; same effect, measured over six months."
+
+[[signals]]
+name = "high_52w"
+group = "trend"
+horizon = "months"
+direction = 1
+formula = "split-adjusted close[t] / max(split-adjusted close over the last 252 sessions)"
+why = "Stocks near their 52-week high tend to keep outperforming (George and Hwang 2004)."
+
+[[signals]]
+name = "vol_60"
+group = "calm"
+horizon = "months"
+direction = -1
+formula = "standard deviation of daily TRI returns over the last 60 sessions"
+why = "Calmer stocks have earned similar returns with a smoother ride (the low-risk effect)."
+
+[[signals]]
+name = "beta_252"
+group = "calm"
+horizon = "months"
+direction = -1
+formula = "cov(daily stock return, daily SPY return) / var(daily SPY return), last 252 sessions"
+why = "Stocks that move less with the market have done relatively well (betting against beta)."
+
+[[signals]]
+name = "ret_5"
+group = "reversal"
+horizon = "one week"
+direction = -1
+formula = "TRI[t] / TRI[t-5] - 1"
+why = "One-week losers tend to bounce; the research says this mostly fails after costs. Report card only."
+
+[[signals]]
+name = "ret_21"
+group = "reversal"
+horizon = "one month"
+direction = -1
+formula = "TRI[t] / TRI[t-21] - 1"
+why = "One-month losers tend to bounce; cost-fragile. Report card only."
+
+[[signals]]
+name = "ind_rsi"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: 1 - |mean RSI(14) over 20 sessions - 50| / 50"
+why = "The existing tool's RSI ingredient, as it scores it."
+
+[[signals]]
+name = "ind_macd"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: MACD histogram (12, 26, 9) / mean |histogram| over 20 sessions"
+why = "The existing tool's MACD ingredient, as it scores it."
+
+[[signals]]
+name = "ind_boll"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: 1 - position of close inside the 20-session, 2-sigma Bollinger bands (clipped to 0..1)"
+why = "The existing tool's Bollinger ingredient, as it scores it."
+
+[[signals]]
+name = "ind_sma"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: (close/SMA10 - 1) + (close/SMA20 - 1) + (1 if SMA10 > SMA20 else -1)"
+why = "The existing tool's moving-average ingredient, as it scores it."
+
+[[signals]]
+name = "ind_atr"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: clip((0.04 - ATR20/close) / 0.02, 0, 1)"
+why = "The existing tool's ATR ingredient, as it scores it."
+
+[[signals]]
+name = "ind_adx"
+group = "indicator"
+horizon = "weeks"
+direction = 1
+formula = "old tool: min(ADX(20), 50) / 50"
+why = "The existing tool's ADX ingredient, as it scores it."
+
+[[signals]]
+name = "ind_obv"
+group = "indicator"
+horizon = "days"
+direction = 1
+formula = "old tool: 1 if OBV rose on the latest session else 0"
+why = "The existing tool's OBV ingredient, as it scores it."
+
+# ---------------------------------------------------------------- rungs
+
+[rungs.1]
+kind = "legacy"
+signals = []
+description = "The existing 20-day score, as written, technical part only."
+
+[rungs.1b]
+kind = "equal_average"
+signals = ["ind_rsi", "ind_macd", "ind_boll", "ind_sma", "ind_atr", "ind_adx", "ind_obv"]
+description = "The same seven ingredient scores, each ranked across stocks and averaged equally."
+
+[rungs.2]
+kind = "equal_average"
+signals = ["mom_12_1", "mom_6_1", "high_52w"]
+description = "Plain average of the three trend signals. Starts in charge."
+
+[rungs.3]
+kind = "model"
+signals = ["mom_12_1", "mom_6_1", "high_52w", "vol_60", "beta_252",
+           "ind_rsi", "ind_macd", "ind_boll", "ind_sma", "ind_atr", "ind_adx", "ind_obv"]
+description = "Learned weights over the declared signals, predicting the 21-session forward rank."
+
+# ---------------------------------------------------------------- rung 3 configurations (at most five)
+
+[[rung3_configs]]
+name = "ridge_a1"
+model = "ridge"
+alpha = 1.0
+
+[[rung3_configs]]
+name = "ridge_a10"
+model = "ridge"
+alpha = 10.0
+
+[[rung3_configs]]
+name = "ridge_a100"
+model = "ridge"
+alpha = 100.0
+
+[[rung3_configs]]
+name = "lgbm_small"
+model = "lightgbm"
+n_estimators = 200
+num_leaves = 7
+learning_rate = 0.05
+min_child_samples = 200
+subsample = 0.8
+colsample_bytree = 0.8
+
+[[rung3_configs]]
+name = "lgbm_medium"
+model = "lightgbm"
+n_estimators = 400
+num_leaves = 15
+learning_rate = 0.03
+min_child_samples = 500
+subsample = 0.8
+colsample_bytree = 0.8

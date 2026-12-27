@@ -1,0 +1,28 @@
+# Runs the tests on every push and pull request, with the exact package versions of requirements.lock.
+# It needs no keys, no price data and no rights to change anything, and it keeps nothing between runs.
+name: tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:   # a newer push to the same branch makes the older run pointless
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest   # it has PowerShell too, so tests/test_run_job.py really runs there
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      # --no-deps: the lock names every package, so pip must not add versions that nobody tested.
+      - run: python -m pip install --no-deps -r requirements.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pytest

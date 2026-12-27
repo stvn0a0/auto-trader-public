@@ -1,0 +1,43 @@
+# Ticker renames: where a renamed company's price history lives at the price source (Yahoo).
+# The membership list keeps the old ticker for the years before a rename, but Yahoo files the
+# whole history under the current ticker and returns nothing for the old one, or another
+# company's prices once the old ticker is reused (BBT and FB are reused today).
+# `data update` gives each old ticker a copy of the price ticker's history; see data/renames.py.
+#
+# Every row was checked (2026-12-14) before it was added:
+#   1. a pure ticker change of the same listed company (no share exchange or spin-off that day);
+#   2. the old ticker has no usable prices of its own during its membership;
+#   3. the price ticker's history covers the old ticker's membership in the data window;
+#   4. no jump across the rename day that would mark a different company (all within 7%;
+#      FB->META's -6.4% was Meta's own fall that day), and every daily move over 25% inside
+#      the old ticker's membership is a known company event (FB 2022-02-03, SYMC 2018-05-11,
+#      FI 2025-10-29) rather than a splice.
+# Chains point straight at the final ticker (SYMC and NLOK both point at GEN).
+#
+# Left out on purpose: UTX->RTX, ARNC->HWM, DWDP->DD (a spin-off on the same day would show as a
+# fake loss); MYL->VTRS, WRK->SW, DPS->KDP (mergers with share exchanges or special dividends);
+# KORS->CPRI (the source's membership dates overlap); COG->CTRA, CDAY->DAY, DISCA->WBD,
+# CBS->VIAC->PARA (the final ticker has no usable history either).
+old_symbol,price_symbol,note
+ABC,COR,AmerisourceBergen -> Cencora (2023)
+ANTM,ELV,Anthem -> Elevance Health (2022)
+BBT,TFC,BB&T -> Truist Financial (2019); BBT now belongs to another company
+BHGE,BKR,Baker Hughes a GE company -> Baker Hughes Co (2019)
+BK,BNY,Bank of New York Mellon -> BNY (2026)
+BLL,BALL,Ball Corp ticker change (2022)
+CTL,LUMN,CenturyLink -> Lumen Technologies (2020)
+FB,META,Facebook -> Meta Platforms (2022); FB now belongs to another security
+FI,FISV,Fiserv FISV -> FI (2023) -> FISV (2025)
+FLT,CPAY,FleetCor -> Corpay (2024)
+GPS,GAP,Gap Inc ticker change (2024) after it left the index
+HCP,DOC,HCP -> Healthpeak PEAK (2019) -> DOC (2024)
+HRS,LHX,Harris -> L3Harris (2019); Harris shareholders kept their shares
+JEC,J,Jacobs ticker change (2019)
+MMC,MRSH,Marsh McLennan -> MRSH (2026)
+NLOK,GEN,NortonLifeLock -> Gen Digital (2022)
+PEAK,DOC,Healthpeak -> DOC (2024)
+PKI,RVTY,PerkinElmer -> Revvity (2023)
+RE,EG,Everest Re -> Everest Group (2023)
+SYMC,GEN,Symantec -> NortonLifeLock NLOK (2019) -> Gen Digital (2022)
+TMK,GL,Torchmark -> Globe Life (2019)
+WLTW,WTW,Willis Towers Watson ticker change (2022)

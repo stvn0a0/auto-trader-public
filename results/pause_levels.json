@@ -1,0 +1,20 @@
+{
+  "level": -0.09205586380136696,
+  "window": 63,
+  "percentile": 0.05,
+  "observations": 1946,
+  "from_rung": "2",
+  "measured": "price changes only, 2017-01-06 to 2024-12-31, on data that includes companies that no longer trade",
+  "set_at": "20261222T013448",
+  "reason": "The first level came from data missing dead companies and counted dividends, which the paper account never receives; it would have paused about twice as often as intended.",
+  "earlier": [
+    {
+      "level": -0.07689587010236246,
+      "window": 63,
+      "percentile": 0.05,
+      "observations": 2197,
+      "from_rung": "2",
+      "set_at": "20261213T211631"
+    }
+  ]
+}
