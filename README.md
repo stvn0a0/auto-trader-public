@@ -3,10 +3,19 @@
 A Python system that ranks the S&P 500 once a week, holds the best 25 stocks, and can trade them by itself in an
 Alpaca practice account. It is **practice money only**: no real-money account or key exists for this project.
 
+The interesting part is the checking. Tests cut off future prices to catch look-ahead, every ladder run is logged with a
+hash of its settings, and the trading loop stops itself when its plan, data or holdings look wrong.
+
+**In this repository:** the test bench and simulator, the signals, the data checks and the trading loop.
+**Off the shelf:** pandas and DuckDB for data, scikit-learn and LightGBM for the learning models, Alpaca's practice
+account for orders, and Alpaca and Yahoo for prices.
+
+**[Case study, with figures](https://stvn0a0.dev/work/auto-trader/)** · [Run it on made-up prices, no keys needed](#run-it)
+
 ## The result: no edge found
 
-From January 2017 to December 2024, after costs and with dividends, the strategy earned **12.0% a year and SPY,
-an S&P 500 index fund, earned 14.5%**.
+From January 2017 to December 2024, after a cost of 0.05% a trade and with dividends, the strategy earned **12.0% a
+year and SPY, an S&P 500 index fund, earned 14.5%**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/result-dark.svg">
@@ -19,8 +28,10 @@ an S&P 500 index fund, earned 14.5%**.
 | Strategy, 25 stocks | 12.0% | $12,371 | -41.4% |
 | Strategy, 50 stocks | 11.3% | $11,724 | -38.2% |
 
-- Holding every eligible stock equally earned 11.7%, so the ranking added about 0.4 points a year. That is too little
-  to tell from luck.
+- Holding every eligible stock equally earned 11.7%, so the ranking added about 0.4 points a year. No saved test shows
+  that this is more than luck.
+- The gap to SPY is uncertain by about 8 points a year either way, so it does not prove the ranking is bad. The study is
+  marked provisional: 0.2% of the index's company-days since 2017 have no price.
 - Free Yahoo prices had made the strategy look better, at 13.9%, because they leave out companies that no longer
   trade. The table uses prices that include them.
 - A machine-learning ranker (ridge regression and LightGBM) did not beat the plain average of three momentum signals.
@@ -32,21 +43,26 @@ Every verdict, including the failures: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Run it
 
-You need Python 3.12 or newer. The tests and the demo use invented prices, so they need no keys and no downloads.
+You need Python 3.12 or newer and about 1 GB of disk space for the packages, but no GPU. The tests and the demo use
+invented prices, so they need no keys and no price downloads. Last run from a fresh copy on 27 December 2026, on
+Windows 11 (Python 3.14) and Ubuntu 24.04 (Python 3.12).
 
 ```bash
-python3 -m venv .venv
+python3 -m venv .venv                         # Windows: py -m venv .venv
 .venv/bin/pip install -e ".[dev,news]"        # Windows: .venv\Scripts\ instead of .venv/bin/
-.venv/bin/pytest                              # about 730 tests, under a minute
+.venv/bin/pytest                              # 730 tests; 1.5 minutes on GitHub's Linux machine
 .venv/bin/python -m autotrader.research.slot_comparison    # the test bench on 500 made-up stocks
+.venv/bin/autotrader scoreboard build         # the saved results as a page: open site/index.html
 ```
+
+The demo prints a report in which the 25-stock portfolio's `net_return` is 0.379. The prices are random, so that says
+nothing about real markets.
 
 With real prices, still without keys:
 
 ```bash
 .venv/bin/autotrader data update              # S&P 500 members and Yahoo prices since 2015; takes a few minutes
 .venv/bin/autotrader research rung --id 2     # one strategy through the test bench (1, 1b, 2 or 3)
-.venv/bin/autotrader scoreboard build         # the results as a page: site/index.html
 ```
 
 The 2017 to 2024 result above needs Alpaca's price history, which is not in this repository:
