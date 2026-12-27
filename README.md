@@ -83,7 +83,8 @@ and only by a person typing a confirmation at a terminal. They are still closed.
 - there is a plan for exactly today, made from the last session's closes, and the market is in its sending window;
 - the holdings at the broker match the local records.
 
-Three or more prices that are over 15% away from the last close stop the whole run, because that points to bad data.
+A stock without a price from today, or with one over 15% away from the last close, is skipped. Three or more of those
+stop the whole run, because that points to bad data.
 A purchase may not be above 8% of the account, and purchases stop for the day once 60% of it has been traded. Each
 order gets its own id, written down before it is sent, so that a crash or a second run does not buy the same thing
 twice. Keys for real-money accounts are refused.

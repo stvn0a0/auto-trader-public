@@ -325,7 +325,7 @@ class _Run:
                 if g.ok:
                     g = guards.price_check(r.symbol, trade.price if trade else None, self.ref.get(r.symbol),
                                            self.decl.costs.max_gap_from_prev_close)
-                    wrong += not g.ok
+                wrong += not g.ok
                 self.store.record_check(self.run_id, f"price {r.symbol}", g.ok, g.reason)
                 if not g.ok:
                     self.skip(r.symbol, r.side, g.reason)

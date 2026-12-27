@@ -20,7 +20,8 @@ or keeps going after something broke. The loop is built around those failures.
      plan for exactly today; inside 9:45 to 30 minutes before the close (New York time, from the
      broker's clock, so half days work); data from the last completed session; holdings that match
      the records (the broker is the record of truth; splits and recorded fills explain differences);
-   - a price check on every planned order; three prices more than 15% off stop everything (bad data);
+   - a price check on every planned order; three that are not from today
+     or are more than 15% off stop everything (bad data);
    - cancel leftovers; send sells and wait; size buys from the cash the broker reports; send buys;
    - trouble with one stock (refused, no recent price, no longer traded) is skipped, written down and
      reported once; the others still go out.

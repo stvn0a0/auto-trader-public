@@ -178,6 +178,22 @@ def test_three_price_skips_halt(env, decl):
     assert rep.outcome == "halted" and b.submitted == []
 
 
+def test_three_stocks_without_a_trade_today_stop_the_run(env, decl):
+    b = _broker(positions={})
+    for s in ["A", "B", "C"]:
+        b.trade_times[s] = pd.Timestamp("2026-12-11 15:59", tz="America/New_York")
+    rep = _send(b, env, decl, _plan(["A", "B", "C", "D"]))
+    assert rep.outcome == "halted" and b.submitted == []
+
+
+def test_old_and_far_off_prices_count_together(env, decl):
+    b = _broker(positions={})
+    b.trade_times["A"] = pd.Timestamp("2026-12-11 15:59", tz="America/New_York")
+    b.prices["B"] = b.prices["C"] = 13.0
+    rep = _send(b, env, decl, _plan(["A", "B", "C", "D"]))
+    assert rep.outcome == "halted" and rep.reasons[0].startswith("3 orders failed the price check")
+
+
 def test_paused_sends_sells_not_buys(env, decl):
     env.store.set_pause(True, "behind the index")
     b = _broker()
