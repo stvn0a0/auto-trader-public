@@ -134,6 +134,7 @@ def test_heartbeat_prefers_job_specific_url(monkeypatch):
 
     monkeypatch.setenv("AUTOTRADER_HEARTBEAT_URL", "https://hc.example/general")
     monkeypatch.setenv("AUTOTRADER_HEARTBEAT_URL_MORNING", "https://hc.example/morning")
+    monkeypatch.delenv("AUTOTRADER_HEARTBEAT_URL_EVENING", raising=False)  # the PC has a real one
     assert Heartbeat.from_env("morning").url == "https://hc.example/morning"
     assert Heartbeat.from_env("evening").url == "https://hc.example/general"
 
