@@ -123,4 +123,6 @@ starts later than the work.
 - Prices come from [Alpaca](https://alpaca.markets) and, through [yfinance](https://github.com/ranaroussi/yfinance),
   from Yahoo Finance. No downloaded price files are in this repository, and the prices in the tests are made up.
 
-This is research software, not financial advice.
+## Licence
+
+[MIT](LICENSE). This is research software, not financial advice.
